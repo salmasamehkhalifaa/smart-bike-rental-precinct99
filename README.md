@@ -67,3 +67,144 @@ Run the complete scripts in this order:
 
 Run the creation and seed scripts once on an empty database.
 They are not designed to be rerun on an already populated database.
+
+## Backend Setup — Milestone 3
+
+### Technologies Used
+
+- Node.js — Backend runtime environment
+- Express.js — REST API framework
+- PostgreSQL — Relational database
+- pg — PostgreSQL connection library
+- dotenv — Environment variable management
+- cors — Cross-Origin Resource Sharing
+- bcrypt — Password hashing
+- jsonwebtoken — Authentication tokens
+- qrcode — QR code generation
+- nodemon — Automatic server restart during development
+
+### Prerequisites
+
+Before running the backend, make sure the following are installed:
+
+- Node.js and npm
+- PostgreSQL
+- pgAdmin 4
+- Git
+
+### Installation
+
+Clone the repository and navigate to the project directory.
+
+Install the required dependencies:
+
+```bash
+npm install
+```
+
+### Database Configuration
+
+Create a local PostgreSQL database named `smart_bike_rental`.
+
+Follow the database setup and SQL execution order described in the
+Database section above.
+
+Each team member should configure their own local PostgreSQL database
+using the shared SQL scripts.
+
+### Environment Variables
+
+Create a `.env` file in the root directory using `.env.example`
+as a template.
+
+```env
+PORT=3000
+DATABASE_URL=postgres://postgres:YOUR_PASSWORD@localhost:5432/smart_bike_rental
+JWT_SECRET=your_jwt_secret
+DEVICE_KEY=your_device_key
+```
+
+Replace `YOUR_PASSWORD` with your local PostgreSQL password.
+Adjust the username, hostname and port if your configuration differs.
+
+Use secure values for `JWT_SECRET` and `DEVICE_KEY`.
+
+The `.env` file contains sensitive information and must not be
+committed to GitHub. The `.env.example` file provides a shared
+configuration template without actual credentials.
+
+### Backend Folder Structure
+
+```text
+src/
+├── config/
+│   └── db.js
+├── controllers/
+├── middleware/
+├── routes/
+│   └── index.js
+├── services/
+├── utils/
+├── app.js
+└── server.js
+```
+
+- `config/` — Database connection configuration.
+- `controllers/` — HTTP request and response handling.
+- `middleware/` — Authentication, authorization and request processing.
+- `routes/` — API endpoint definitions.
+- `services/` — Business logic and database queries.
+- `utils/` — Shared helper functions.
+- `app.js` — Express application and middleware configuration.
+- `server.js` — Database connection verification and server startup.
+
+### Running the Backend
+
+Start the backend in development mode:
+
+```bash
+npm run dev
+```
+
+Alternatively, start the backend without nodemon:
+
+```bash
+npm start
+```
+
+Expected terminal output:
+
+```text
+API on :3000
+```
+
+The server executes a `SELECT NOW()` query to verify the PostgreSQL
+connection before starting the Express application.
+
+If the database connection fails, the server displays an error
+and terminates.
+
+### API Base URL
+
+```text
+http://localhost:3000/api
+```
+
+Individual API endpoints will be registered as their corresponding
+features are implemented.
+
+### Backend Verification
+
+The following setup components have been successfully verified:
+
+- PostgreSQL database creation and schema import.
+- Sample data insertion.
+- Database constraint testing.
+- Node.js connection to PostgreSQL.
+- Express server startup.
+- Automatic server restart using nodemon.
+
+A temporary health-check endpoint was also tested successfully
+using a web browser and Postman, returning HTTP 200 OK.
+This endpoint was removed after verification because it was
+not part of the functional requirements.
