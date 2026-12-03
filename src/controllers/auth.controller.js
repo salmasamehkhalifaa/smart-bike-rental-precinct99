@@ -9,11 +9,31 @@ function sendError(res, err) {
     return res.status(500).json({ error: 'Internal server error' });
 }
 
-// register: read the body, call the service, answer 201 with the new user.
+// register: read the body, call the service, answer 201.
 async function register(req, res) {
     try {
-        const user = await authService.register(req.body || {});
-        res.status(201).json({ user });
+        const result = await authService.register(req.body || {});
+        res.status(201).json(result);
+    } catch (err) {
+        sendError(res, err);
+    }
+}
+
+// verifyEmail: read email and code, call the service, answer 200.
+async function verifyEmail(req, res) {
+    try {
+        const result = await authService.verifyEmail(req.body || {});
+        res.status(200).json(result);
+    } catch (err) {
+        sendError(res, err);
+    }
+}
+
+// resendCode: read the email, call the service, answer 200.
+async function resendCode(req, res) {
+    try {
+        const result = await authService.resendCode(req.body || {});
+        res.status(200).json(result);
     } catch (err) {
         sendError(res, err);
     }
@@ -29,4 +49,4 @@ async function login(req, res) {
     }
 }
 
-module.exports = { register, login };
+module.exports = { register, verifyEmail, resendCode, login };
