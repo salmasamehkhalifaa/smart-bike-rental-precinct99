@@ -218,6 +218,11 @@ Run `schema/05_add_password_hash.sql` once, after the scripts listed in the
 Database section. It adds a nullable `password_hash` column to `users` and is
 safe to run more than once.
 
+For local Postman testing with the seeded rider and admin accounts, run
+`schema/06_set_demo_passwords.sql` after loading the sample data and applying
+`schema/05_add_password_hash.sql`. This script sets passwords for the demo
+accounts in your local test database.
+
 ### Environment variables
 
 | Variable | Purpose |
@@ -262,3 +267,27 @@ router.post('/:id/location', deviceAuth, ctrl.reportLocation);   // devices only
 Send tokens as `Authorization: Bearer <token>`. The logged-in user is available as
 `req.user.id` and `req.user.role`. A missing, invalid or expired token returns
 401, a wrong role returns 403, and a missing or wrong `x-device-key` returns 401.
+
+## User Management
+
+All three endpoints require a bearer token from login.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/users/me` | View the signed-in user's profile. |
+| PATCH | `/api/users/me` | Update `full_name`, `phone_number`, or both. |
+| GET | `/api/users/me/stats` | View completed ride totals, distance, CO₂ saved, and calories burned. |
+
+After creating the base database tables, run `schema/05_users_module_columns.sql` to add `distance_km`, `co2_saved_g`, and `calories_burned` to the `rentals` table.
+
+## Reports and Admin Statistics
+
+All three endpoints require a bearer token from login. Only admins can list reports and view fleet statistics.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/api/reports` | Submit a damaged-bike report with `bike_id` and `description`. Returns `201 Created`. |
+| GET | `/api/reports` | List reports with rider contact information. Admin only. |
+| GET | `/api/admin/stats` | View bike counts by availability and report counts by status. Admin only. |
+
+This module uses the existing `emergency_reports`, `users`, and `bikes` tables.
