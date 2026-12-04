@@ -208,3 +208,57 @@ A temporary health-check endpoint was also tested successfully
 using a web browser and Postman, returning HTTP 200 OK.
 This endpoint was removed after verification because it was
 not part of the functional requirements.
+
+
+## Authentication & Security (Task 2)
+
+### Database change
+
+Run `schema/05_add_password_hash.sql` once, after the scripts listed in the
+Database section. It adds a nullable `password_hash` column to `users` and is
+safe to run more than once.
+
+### Environment variables
+
+| Variable | Purpose |
+|---|---|
+| `JWT_SECRET` | Secret used to sign and verify login tokens. |
+| `DEVICE_KEY` | Key that devices send in the `x-device-key` header. |
+| `EMAIL_MODE` | `dev` (default): the verification code is printed in the terminal and returned by the API. `smtp`: send real emails (needs `npm install nodemailer` and the `SMTP_*` and `MAIL_FROM` values from `.env.example`). Never use `dev` in production. |
+
+Generate a secret with:
+
+```bash
+node -e "require('crypto').randomBytes(32).toString('hex')"
+```
+
+### Auth endpoints
+
+| Method and URL | Auth | Success | Errors |
+|---|---|---|---|
+| `POST /api/auth/register` | None | 201, user created, code sent | 400 invalid input, 409 duplicate |
+| `POST /api/auth/verify-email` | None | 200, email verified | 400 invalid or expired code, 409 already verified |
+| `POST /api/auth/resend-code` | None | 200, new code sent | 400 missing email |
+| `POST /api/auth/login` | None | 200, JWT valid for 1 hour | 401 invalid credentials, 403 email not verified |
+
+Registration rules: students use `firstname.lastname@student.giu-uni.de`, staff
+use `firstname.lastname@giu-uni.de`; passwords need at least 8 characters.
+New accounts are always created with the `rider` role. Passwords are hashed
+with bcrypt and verification codes are stored as bcrypt hashes that expire
+after 10 minutes. Staff ID approval (`staff_verifications`) is not part of the
+Milestone 3 endpoint list and is not implemented.
+
+### Using the middleware in a route
+
+```javascript
+const { authenticate, authorize } = require('../middleware/auth');
+const deviceAuth = require('../middleware/deviceAuth');
+
+router.get('/', authenticate, ctrl.list);                       // any logged-in user
+router.post('/', authenticate, authorize('admin'), ctrl.create); // admins only
+router.post('/:id/location', deviceAuth, ctrl.reportLocation);   // devices only
+```
+
+Send tokens as `Authorization: Bearer <token>`. The logged-in user is available as
+`req.user.id` and `req.user.role`. A missing, invalid or expired token returns
+401, a wrong role returns 403, and a missing or wrong `x-device-key` returns 401.
