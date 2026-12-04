@@ -1,13 +1,7 @@
 
 const pool = require('../config/db');
+const HttpError = require('../utils/httpError');
 
-// Create an error with an HTTP status code.
-function createError(status, message) {
-    const error = new Error(message);
-    error.status = status;
-    error.statusCode = status;
-    return error;
-}
 
 // Validate positive PostgreSQL BIGINT IDs.
 function isValidId(id) {
@@ -26,15 +20,15 @@ function isValidId(id) {
 // 1. Submit a damaged bike report.
 async function createReport(userId, bikeId, description) {
     if (!isValidId(userId)) {
-        throw createError(400, 'Invalid user ID');
+        throw new HttpError(400, 'Invalid user ID');
     }
 
     if (!isValidId(bikeId)) {
-        throw createError(400, 'Invalid bike ID');
+        throw new HttpError(400, 'Invalid bike ID');
     }
 
     if (typeof description !== 'string' || !description.trim()) {
-        throw createError(400, 'Description is required');
+        throw new HttpError(400, 'Description is required');
     }
 
     const query = `
@@ -61,7 +55,7 @@ async function createReport(userId, bikeId, description) {
 
     } catch (error) {
         if (error.code === '23503') {
-            throw createError(404, 'User or bike not found');
+            throw new HttpError(404, 'User or bike not found');
         }
 
         throw error;
