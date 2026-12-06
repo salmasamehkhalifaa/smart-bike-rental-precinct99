@@ -302,6 +302,41 @@ This module uses the existing `emergency_reports`, `users`, and `bikes` tables.
 The POST body accepts numeric `latitude` and `longitude` values. Latitude must be between −90 and 90, and longitude must be between −180 and 180. Both ranges are inclusive.
 
 For local testing, send a valid location for an existing bike, then use GET to confirm the same record is returned. An out-of-range latitude returns `400 Bad Request`. A missing device key on POST or an invalid bearer token on GET returns `401 Unauthorized`.
+## Rentals
+
+All three endpoints require `Authorization: Bearer <token>`.
+
+| Method | Endpoint | Body | Success | Errors |
+| --- | --- | --- | --- | --- |
+| POST | `/api/bikes/:id/unlock` | `{ "qr_code": "DEMO-BIKE-001" }` | `201 Created`, rental started | 400 invalid ID or QR code / QR does not match the bike, 404 bike not found, 409 bike in maintenance, rented, reserved by someone else, or rider already has an active rental |
+| POST | `/api/rentals/:id/end` | `{ "station_qr_code": "DEMO-STATION-002" }` | `200 OK`, completed rental with distance, CO₂, calories, duration and cost | 400 invalid ID or QR code, 403 not your rental (admins may end any), 404 rental or station not found, 409 already ended |
+| GET | `/api/rentals/history?limit=50&offset=0` | — | `200 OK`, the rider's rides, newest first (an active ride shows `status: "active"`) | 400 invalid `limit` (1–100) or `offset` |
+
+**QR codes.** A QR code must be 1–100 letters, digits, `-` or `_`. Unlocking
+requires the scanned code to match the bike's `qr_code`; ending a ride requires
+the code of an existing station.
+
+**Statuses.** Unlocking sets the bike to `rented` and undocks it
+(`current_station_id = NULL`). A `reserved` bike can only be unlocked by the
+rider holding an active, unexpired reservation, which is then marked
+`fulfilled`. Ending a ride sets the bike to `available` at the return station.
+Both operations run in a transaction with row locks, so two riders cannot
+unlock the same bike and one rider cannot start two rides.
+
+**Calculations** (constants in `src/utils/rideMetrics.js`):
+
+- Distance: the bike's path from its position at unlock, through the GPS
+  readings sent to `POST /api/bikes/:id/location` during the ride, to the return
+  station (haversine formula). Without GPS readings this is the straight line
+  from start to return station.
+- CO₂ saved: 120 g per km (average petrol car).
+- Calories: 30 kcal per km.
+- Duration: minutes rounded up. Cost: 1.00 per minute, minimum 1 minute
+  (matches the seed data).
+
+Requires `schema/05_users_module_columns.sql` (adds `distance_km`,
+`co2_saved_g` and `calories_burned`, which `GET /api/users/me/stats` sums).
+Wallet charging and subscription discounts are not applied here.
 
 ## Bikes and QR Codes
 
