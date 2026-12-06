@@ -302,3 +302,19 @@ This module uses the existing `emergency_reports`, `users`, and `bikes` tables.
 The POST body accepts numeric `latitude` and `longitude` values. Latitude must be between −90 and 90, and longitude must be between −180 and 180. Both ranges are inclusive.
 
 For local testing, send a valid location for an existing bike, then use GET to confirm the same record is returned. An out-of-range latitude returns `400 Bad Request`. A missing device key on POST or an invalid bearer token on GET returns `401 Unauthorized`.
+
+## Bikes and QR Codes
+
+| Method | Endpoint | Access | Success |
+| --- | --- | --- | --- |
+| GET | `/api/bikes` | Signed-in user | `200 OK` with the bike list |
+| POST | `/api/bikes` | Admin | `201 Created` with the new bike and its generated `qr_code` |
+| PATCH | `/api/bikes/:id/status` | Admin | `200 OK` with the updated bike |
+| GET | `/api/bikes/:id/qr` | Signed-in user | `200 OK` with a PNG encoding the bike’s stored `qr_code` |
+
+To create a bike, send `battery_level` (an integer from 0 to 100) and
+`zone_id`. The `current_station_id` field is optional.
+
+To update a bike, send `bike_status` as `available`, `reserved`, `rented`,
+or `maintenance`. A rider attempting to update the status receives
+`403 Forbidden`.
