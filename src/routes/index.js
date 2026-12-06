@@ -10,4 +10,7 @@ router.use('/', require('./report.routes'));
 // Bike GPS routes
 router.use('/bikes', require('./bike.routes'));
 
+// Rentals: end a ride, ride history (unlock lives under /bikes/:id/unlock)
+router.use('/rentals', require('./rental.routes'));
+
 module.exports = router;
