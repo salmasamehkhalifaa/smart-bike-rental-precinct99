@@ -337,3 +337,19 @@ unlock the same bike and one rider cannot start two rides.
 Requires `schema/05_users_module_columns.sql` (adds `distance_km`,
 `co2_saved_g` and `calories_burned`, which `GET /api/users/me/stats` sums).
 Wallet charging and subscription discounts are not applied here.
+
+## Bikes and QR Codes
+
+| Method | Endpoint | Access | Success |
+| --- | --- | --- | --- |
+| GET | `/api/bikes` | Signed-in user | `200 OK` with the bike list |
+| POST | `/api/bikes` | Admin | `201 Created` with the new bike and its generated `qr_code` |
+| PATCH | `/api/bikes/:id/status` | Admin | `200 OK` with the updated bike |
+| GET | `/api/bikes/:id/qr` | Signed-in user | `200 OK` with a PNG encoding the bike’s stored `qr_code` |
+
+To create a bike, send `battery_level` (an integer from 0 to 100) and
+`zone_id`. The `current_station_id` field is optional.
+
+To update a bike, send `bike_status` as `available`, `reserved`, `rented`,
+or `maintenance`. A rider attempting to update the status receives
+`403 Forbidden`.

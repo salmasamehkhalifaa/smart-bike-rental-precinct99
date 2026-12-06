@@ -1,3 +1,5 @@
+const { randomUUID } = require('node:crypto');
+const QRCode = require('qrcode');
 
 const bikeService = require('../services/bike.service');
 
@@ -94,8 +96,103 @@ async function getLocation(req, res, next) {
     }
 }
 
+async function listBikes(req, res, next) {
+    try {
+        const bikes = await bikeService.listBikes();
+        return res.status(200).json(bikes);
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function createBike(req, res, next) {
+    const { battery_level, zone_id, current_station_id = null } = req.body ?? {};
+
+    if (!Number.isInteger(battery_level) || battery_level < 0 || battery_level > 100) {
+        return res.status(400).json({ error: 'Battery level must be an integer from 0 to 100' });
+    }
+
+    if (!Number.isSafeInteger(zone_id) || zone_id <= 0) {
+        return res.status(400).json({ error: 'Zone ID must be a positive integer' });
+    }
+
+    if (current_station_id !== null &&
+        (!Number.isSafeInteger(current_station_id) || current_station_id <= 0)) {
+        return res.status(400).json({ error: 'Station ID must be a positive integer or null' });
+    }
+
+    try {
+        const bike = await bikeService.createBike({
+            qr_code: randomUUID(),
+            battery_level,
+            zone_id,
+            current_station_id
+        });
+
+        return res.status(201).json(bike);
+    } catch (error) {
+        if (error.code === '23503') {
+            return res.status(400).json({ error: 'The specified zone or station does not exist' });
+        }
+
+        return next(error);
+    }
+}
+
+async function updateBikeStatus(req, res, next) {
+    const bikeId = Number(req.params.id);
+    const { bike_status } = req.body ?? {};
+    const allowedStatuses = ['available', 'reserved', 'rented', 'maintenance'];
+
+    if (!Number.isSafeInteger(bikeId) || bikeId <= 0) {
+        return res.status(400).json({ error: 'Invalid bike ID' });
+    }
+
+    if (!allowedStatuses.includes(bike_status)) {
+        return res.status(400).json({
+            error: 'bike_status must be available, reserved, rented, or maintenance'
+        });
+    }
+
+    try {
+        const bike = await bikeService.updateBikeStatus(bikeId, bike_status);
+
+        if (!bike) {
+            return res.status(404).json({ error: 'Bike not found' });
+        }
+
+        return res.status(200).json(bike);
+    } catch (error) {
+        return next(error);
+    }
+}
+
+async function getBikeQrImage(req, res, next) {
+    const bikeId = Number(req.params.id);
+
+    if (!Number.isSafeInteger(bikeId) || bikeId <= 0) {
+        return res.status(400).json({ error: 'Invalid bike ID' });
+    }
+
+    try {
+        const qrCode = await bikeService.getBikeQrCode(bikeId);
+
+        if (qrCode === null) {
+            return res.status(404).json({ error: 'Bike not found' });
+        }
+
+        const image = await QRCode.toBuffer(qrCode);
+        return res.type('png').send(image);
+    } catch (error) {
+        return next(error);
+    }
+}
 
 module.exports = {
     updateLocation,
-    getLocation
+    getLocation,
+    listBikes,
+    createBike,
+    updateBikeStatus,
+    getBikeQrImage
 };

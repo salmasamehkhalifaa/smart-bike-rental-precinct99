@@ -44,8 +44,55 @@ async function getLocation(bikeId) {
 
     return result.rows[0] || null;
 }
+async function listBikes() {
+    const result = await pool.query(`
+        SELECT bike_id, qr_code, battery_level, bike_status,
+               zone_id, current_station_id
+        FROM bikes
+        ORDER BY bike_id
+    `);
+
+    return result.rows;
+}
+
+async function createBike({ qr_code, battery_level, zone_id, current_station_id = null }) {
+    const result = await pool.query(`
+        INSERT INTO bikes (qr_code, battery_level, zone_id, current_station_id)
+        VALUES ($1, $2, $3, $4)
+        RETURNING bike_id, qr_code, battery_level, bike_status,
+                  zone_id, current_station_id
+    `, [qr_code, battery_level, zone_id, current_station_id]);
+
+    return result.rows[0];
+}
+
+async function updateBikeStatus(bikeId, bikeStatus) {
+    const result = await pool.query(
+        `UPDATE bikes
+         SET bike_status = $2
+         WHERE bike_id = $1
+         RETURNING bike_id, qr_code, battery_level, bike_status,
+                   zone_id, current_station_id`,
+        [bikeId, bikeStatus]
+    );
+
+    return result.rows[0] ?? null;
+}
+
+async function getBikeQrCode(bikeId) {
+    const result = await pool.query(
+        'SELECT qr_code FROM bikes WHERE bike_id = $1',
+        [bikeId]
+    );
+
+    return result.rows[0]?.qr_code ?? null;
+}
 
 module.exports = {
     updateLocation,
-    getLocation
+    getLocation,
+    listBikes,
+    createBike,
+    updateBikeStatus,
+    getBikeQrCode
 };
