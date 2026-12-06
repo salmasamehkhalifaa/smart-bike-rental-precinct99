@@ -291,3 +291,14 @@ All three endpoints require a bearer token from login. Only admins can list repo
 | GET | `/api/admin/stats` | View bike counts by availability and report counts by status. Admin only. |
 
 This module uses the existing `emergency_reports`, `users`, and `bikes` tables.
+
+## Bike GPS Location
+
+| Method | Endpoint | Authentication | Success response |
+| --- | --- | --- | --- |
+| POST | `/api/bikes/:id/location` | `x-device-key` header | `201 Created` with the saved location |
+| GET | `/api/bikes/:id/location` | `Authorization: Bearer <token>` | `200 OK` with the latest saved location |
+
+The POST body accepts numeric `latitude` and `longitude` values. Latitude must be between −90 and 90, and longitude must be between −180 and 180. Both ranges are inclusive.
+
+For local testing, send a valid location for an existing bike, then use GET to confirm the same record is returned. An out-of-range latitude returns `400 Bad Request`. A missing device key on POST or an invalid bearer token on GET returns `401 Unauthorized`.
