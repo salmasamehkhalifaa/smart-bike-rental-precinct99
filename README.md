@@ -398,3 +398,5 @@ into Postman. Use a seeded development database with the demo passwords
 configured, start the server with `EMAIL_MODE=dev`, and set the collection's
 local `deviceKey` value to the server's `DEVICE_KEY`. The runner creates demo
 records and saves the tokens and IDs it needs for later requests.
+
+[View the Milestone 3 Postman documentation](https://documenter.getpostman.com/view/60704534/2sBYPxzWFT)
