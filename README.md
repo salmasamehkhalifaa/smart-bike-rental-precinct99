@@ -353,3 +353,17 @@ To create a bike, send `battery_level` (an integer from 0 to 100) and
 To update a bike, send `bike_status` as `available`, `reserved`, `rented`,
 or `maintenance`. A rider attempting to update the status receives
 `403 Forbidden`.
+
+## Stations
+
+| Method | Endpoint | Access | Success |
+| --- | --- | --- | --- |
+| GET | `/api/stations` | Signed-in user | `200 OK` with the station list |
+| POST | `/api/stations` | Admin | `201 Created` with the new station |
+| GET | `/api/stations/:id/bikes` | Signed-in user | `200 OK` with the available bikes at that station |
+
+To create a station, send `station_name`, a unique `qr_code`, numeric
+`latitude` and `longitude`, and an existing `zone_id`.
+
+An existing station with no available bikes returns `200 OK` with `[]`.
+An unknown station returns `404 Not Found`.

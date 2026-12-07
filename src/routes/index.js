@@ -13,4 +13,6 @@ router.use('/bikes', require('./bike.routes'));
 // Rentals: end a ride, ride history (unlock lives under /bikes/:id/unlock)
 router.use('/rentals', require('./rental.routes'));
 
+router.use('/stations', require('./station.routes'));
+
 module.exports = router;
