@@ -118,7 +118,7 @@ async function unlockBike(userId, bikeId, qrCodeInput) {
             // The bike leaves its dock and is now rented.
             await client.query(
                 `UPDATE bikes
-                    SET bike_status = 'rented', current_station_id = NULL
+                    SET bike_status = 'rented', lock_state = 'UNLOCKED', current_station_id = NULL
                   WHERE bike_id = $1`,
                 [bikeId]
             );
@@ -175,13 +175,23 @@ async function endRental(user, rentalId, stationQrInput) {
         }
 
         const stationResult = await client.query(
-            `SELECT station_id, station_name, latitude, longitude
-               FROM stations WHERE qr_code = $1`,
+            `SELECT station_id, station_name, latitude, longitude, capacity
+               FROM stations WHERE qr_code = $1 FOR UPDATE`,
             [stationQr]
         );
         const station = stationResult.rows[0];
         if (!station) {
             throw new HttpError(404, 'No station matches this QR code');
+        }
+
+        if (station.capacity !== null) {
+            const { rows: [occupancy] } = await client.query(
+                'SELECT COUNT(*)::int AS docked FROM bikes WHERE current_station_id = $1',
+                [station.station_id]
+            );
+            if (occupancy.docked >= station.capacity) {
+                throw new HttpError(409, 'Station is full');
+            }
         }
 
         const endTime = rental.now;
@@ -240,7 +250,7 @@ async function endRental(user, rentalId, stationQrInput) {
         // The bike is docked at the return station and free again.
         await client.query(
             `UPDATE bikes
-                SET bike_status = 'available', current_station_id = $2
+                SET bike_status = 'available', lock_state = 'LOCKED', current_station_id = $2
               WHERE bike_id = $1`,
             [rental.bike_id, station.station_id]
         );

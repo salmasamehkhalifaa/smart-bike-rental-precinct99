@@ -44,13 +44,14 @@ async function getLocation(bikeId) {
 
     return result.rows[0] || null;
 }
-async function listBikes() {
+async function listBikes(bikeStatus = null) {
     const result = await pool.query(`
         SELECT bike_id, qr_code, battery_level, bike_status,
                zone_id, current_station_id
         FROM bikes
+        WHERE ($1::text IS NULL OR bike_status::text = $1)
         ORDER BY bike_id
-    `);
+    `, [bikeStatus]);
 
     return result.rows;
 }
@@ -88,7 +89,16 @@ async function getBikeQrCode(bikeId) {
     return result.rows[0]?.qr_code ?? null;
 }
 
+async function getLockStatus(bikeId) {
+    const { rows } = await pool.query(
+        'SELECT bike_id, lock_state FROM bikes WHERE bike_id = $1',
+        [bikeId]
+    );
+    return rows[0] ?? null;
+}
+
 module.exports = {
+    getLockStatus,
     updateLocation,
     getLocation,
     listBikes,

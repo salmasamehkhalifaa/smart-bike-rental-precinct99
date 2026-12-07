@@ -10,6 +10,7 @@ async function unlockBike(req, res, next) {
 
         res.status(201).json({
             message: 'Bike unlocked, rental started',
+            lock: { command: 'UNLOCK' },
             rental
         });
     } catch (err) {

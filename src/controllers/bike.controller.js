@@ -96,9 +96,37 @@ async function getLocation(req, res, next) {
     }
 }
 
-async function listBikes(req, res, next) {
+async function getLockStatus(req, res, next) {
+    const bikeId = Number(req.params.id);
+    if (!Number.isSafeInteger(bikeId) || bikeId <= 0) {
+        return res.status(400).json({ error: 'Invalid bike ID' });
+    }
+
     try {
-        const bikes = await bikeService.listBikes();
+        const bike = await bikeService.getLockStatus(bikeId);
+        if (!bike) {
+            return res.status(404).json({ error: 'Bike not found' });
+        }
+
+        return res.json({
+            ...bike,
+            command: bike.lock_state === 'UNLOCKED' ? 'unlock' : 'lock'
+        });
+    } catch (error) {
+        return next(error);
+    }
+}
+
+const allowedStatuses = ['available', 'reserved', 'rented', 'maintenance'];
+
+async function listBikes(req, res, next) {
+    const { bike_status } = req.query;
+    if (bike_status !== undefined && !allowedStatuses.includes(bike_status)) {
+        return res.status(400).json({ error: 'Invalid bike_status filter' });
+    }
+
+    try {
+        const bikes = await bikeService.listBikes(bike_status);
         return res.status(200).json(bikes);
     } catch (error) {
         next(error);
@@ -142,7 +170,6 @@ async function createBike(req, res, next) {
 async function updateBikeStatus(req, res, next) {
     const bikeId = Number(req.params.id);
     const { bike_status } = req.body ?? {};
-    const allowedStatuses = ['available', 'reserved', 'rented', 'maintenance'];
 
     if (!Number.isSafeInteger(bikeId) || bikeId <= 0) {
         return res.status(400).json({ error: 'Invalid bike ID' });
@@ -189,6 +216,7 @@ async function getBikeQrImage(req, res, next) {
 }
 
 module.exports = {
+    getLockStatus,
     updateLocation,
     getLocation,
     listBikes,
