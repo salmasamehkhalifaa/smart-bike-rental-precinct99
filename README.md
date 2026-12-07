@@ -367,3 +367,34 @@ To create a station, send `station_name`, a unique `qr_code`, numeric
 
 An existing station with no available bikes returns `200 OK` with `[]`.
 An unknown station returns `404 Not Found`.
+
+## Milestone 3 backend verification
+
+Run `schema/07_bike_lock_and_station_capacity.sql` after the existing schema
+and rental metrics scripts. The migration initializes the lock state from open
+rentals. Station capacity is optional. Existing stations have no configured
+capacity unless one is assigned.
+
+- `GET /api/bikes?bike_status=available` filters the bike list by status.
+- `GET /api/stations` includes `available_bikes` and `capacity` for each station.
+- `POST /api/stations` accepts an optional positive integer `capacity`.
+- `GET /api/bikes/:id/lock-status` requires the `x-device-key` header and
+  returns `lock_state` and a `lock` or `unlock` command.
+- A rider's successful unlock returns `lock.command: UNLOCK`. Ending the
+  rental locks the bike again. Returning to a full station returns HTTP 409.
+
+| Endpoints | User stories |
+| --- | --- |
+| Auth registration, verification, and login | US-001, US-002 |
+| Profile and rider stats | US-001, US-003 |
+| Stations and available bikes | US-005, US-010, US-017 |
+| Bike management and QR | US-003, US-005, US-006, US-015 |
+| Unlock, lock status, rental end, and history | US-003, US-008, US-010 |
+| GPS location | US-005, US-012, US-013, US-017 |
+| Damage reports and fleet statistics | US-011 |
+
+Import the [Milestone 3 Postman collection](postman/smart-bike-rental-milestone-3.postman_collection.json)
+into Postman. Use a seeded development database with the demo passwords
+configured, start the server with `EMAIL_MODE=dev`, and set the collection's
+local `deviceKey` value to the server's `DEVICE_KEY`. The runner creates demo
+records and saves the tokens and IDs it needs for later requests.

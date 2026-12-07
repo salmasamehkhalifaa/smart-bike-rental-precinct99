@@ -10,7 +10,7 @@ async function listStations(req, res, next) {
 }
 
 async function createStation(req, res, next) {
-    const { station_name, qr_code, latitude, longitude, zone_id } = req.body ?? {};
+    const { station_name, qr_code, latitude, longitude, zone_id, capacity = null } = req.body ?? {};
     const stationName = typeof station_name === 'string' ? station_name.trim() : '';
 
     if (!stationName || stationName.length > 100) {
@@ -29,13 +29,19 @@ async function createStation(req, res, next) {
         return res.status(400).json({ error: 'zone_id must be a positive integer' });
     }
 
+    if (capacity !== null &&
+        (!Number.isInteger(capacity) || capacity < 1 || capacity > 2147483647)) {
+        return res.status(400).json({ error: 'capacity must be a positive integer' });
+    }
+
     try {
         const station = await stationService.createStation({
             station_name: stationName,
             qr_code: parseQrCode(qr_code),
             latitude,
             longitude,
-            zone_id
+            zone_id,
+            capacity
         });
 
         return res.status(201).json(station);
