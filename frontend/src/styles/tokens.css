@@ -1,0 +1,94 @@
+:root {
+  --gold: #B8812A;
+  --red: #C8282B;
+  --surface: #F7F5F0;
+  --ink: #111111;
+  --white: #FFFFFF;
+  --border: #DDDDDD;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  background-color: var(--gold);
+  color: var(--ink);
+  padding: 18px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.app-content {
+  flex: 1;
+  padding: 20px;
+  padding-bottom: 90px;
+}
+
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background-color: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 15px 0;
+}
+
+.navbar a {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.navbar a.active {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.btn-primary {
+  background-color: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
