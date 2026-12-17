@@ -182,3 +182,27 @@
     border-right-color: var(--border);
   }
 }
+
+.admin-navbar {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+  padding: 15px;
+  box-sizing: border-box;
+  background-color: #b8862b;
+}
+
+.admin-navbar a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.admin-navbar a.active {
+  font-weight: bold;
+  text-decoration: underline;
+}

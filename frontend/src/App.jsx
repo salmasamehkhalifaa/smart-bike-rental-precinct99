@@ -1,4 +1,3 @@
-
 import {
   Routes,
   Route,
@@ -7,6 +6,8 @@ import {
 } from 'react-router-dom';
 
 import Navbar from './components/Navbar.jsx';
+import AdminNavbar from './components/AdminNavbar.jsx';
+import './App.css';
 
 function Placeholder({ title }) {
   return <h1>{title}</h1>;
@@ -14,11 +15,14 @@ function Placeholder({ title }) {
 
 function App() {
   const location = useLocation();
-  
+
+  const isAdminPage =
+    location.pathname === '/admin' ||
+    location.pathname.startsWith('/admin/');
 
   const hideNavbar =
     ['/', '/login', '/register'].includes(location.pathname) ||
-    location.pathname.startsWith('/admin');
+    isAdminPage;
 
   return (
     <div className="app-layout">
@@ -26,6 +30,8 @@ function App() {
       <header className="app-header">
         Smart Bike Rental
       </header>
+
+      {isAdminPage && <AdminNavbar />}
 
       <main className="app-content">
         <Routes>
