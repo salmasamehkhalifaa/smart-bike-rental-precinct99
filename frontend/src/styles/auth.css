@@ -1,0 +1,84 @@
+/* Login, Register and Verify email pages (reuse .card and .btn-primary from tokens.css) */
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.auth-card h1 {
+  margin-top: 0;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--red);
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  margin: 0;
+  color: var(--red);
+  font-size: 14px;
+}
+
+.auth-success {
+  margin: 0;
+  color: #1a7f37;
+  font-size: 14px;
+}
+
+.auth-hint {
+  margin: 0 0 12px;
+  padding: 8px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background-color: #fff7e6;
+  font-size: 14px;
+}
+
+.auth-links {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Logout button inside the header */
+.app-header {
+  position: relative;
+}
+
+.logout-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
