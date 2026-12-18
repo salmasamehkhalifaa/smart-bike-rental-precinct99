@@ -7,6 +7,7 @@ import {
 
 import Navbar from './components/Navbar.jsx';
 import AdminNavbar from './components/AdminNavbar.jsx';
+import OfflineBanner from './components/OfflineBanner.jsx';
 import './App.css';
 
 function Placeholder({ title }) {
@@ -34,6 +35,7 @@ function App() {
       {isAdminPage && <AdminNavbar />}
 
       <main className="app-content">
+        <OfflineBanner />
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
 
