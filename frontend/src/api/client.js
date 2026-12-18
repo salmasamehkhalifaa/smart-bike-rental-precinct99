@@ -17,7 +17,10 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    // A wrong password also returns 401 from /auth/..., so those calls must not redirect.
+    const isAuthCall = (error.config?.url || '').startsWith('/auth/');
+
+    if (error.response?.status === 401 && !isAuthCall) {
       localStorage.removeItem('token');
 
       if (window.location.pathname !== '/login') {
@@ -28,5 +31,4 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
 export default api;
