@@ -1,4 +1,5 @@
 # React + Vite
+Before starting the frontend for the first time, run cp .env.example .env.local from the frontend folder to configure the API URL.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

@@ -46,6 +46,7 @@ function App() {
           <Route path="/history" element={<Placeholder title="History" />} />
           <Route path="/profile" element={<Placeholder title="Profile" />} />
           <Route path="/report" element={<Placeholder title="Report Damage" />} />
+          <Route path="/admin" element={<Navigate to="/admin/stations" replace />} />
 
           <Route path="/admin/stations" element={<Placeholder title="Admin Stations" />} />
           <Route path="/admin/bikes" element={<Placeholder title="Admin Bikes" />} />
