@@ -7,6 +7,7 @@ import {
 
 import Navbar from './components/Navbar.jsx';
 import AdminNavbar from './components/AdminNavbar.jsx';
+import { ProfilePage, HistoryPage } from './pages/RiderPages.jsx';
 import './App.css';
 
 function Placeholder({ title }) {
@@ -43,8 +44,8 @@ function App() {
           <Route path="/bikes" element={<Placeholder title="Bikes" />} />
           <Route path="/unlock/:bikeId" element={<Placeholder title="Unlock Bike" />} />
           <Route path="/ride" element={<Placeholder title="Active Ride" />} />
-          <Route path="/history" element={<Placeholder title="History" />} />
-          <Route path="/profile" element={<Placeholder title="Profile" />} />
+          <Route path="/history" element={<HistoryPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
           <Route path="/report" element={<Placeholder title="Report Damage" />} />
           <Route path="/admin" element={<Navigate to="/admin/stations" replace />} />
 
