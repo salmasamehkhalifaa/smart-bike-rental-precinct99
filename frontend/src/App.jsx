@@ -12,7 +12,7 @@ import LogoutButton from './components/LogoutButton.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import VerifyEmail from './pages/VerifyEmail.jsx';
-import { useAuth } from './context/AuthContext.jsx';
+import { useAuth } from './context/useAuth.js';
 import './App.css';
 
 function Placeholder({ title }) {

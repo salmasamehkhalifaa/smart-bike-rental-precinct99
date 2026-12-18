@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from '../context/useAuth.js';
 
 // ProtectedRoute: wrap pages that need a login. Pass role="admin" for admin pages.
 function ProtectedRoute({ role }) {

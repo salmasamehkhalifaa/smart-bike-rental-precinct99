@@ -64,8 +64,12 @@ function Register() {
         password: form.password,
         member_type: form.member_type,
       });
-      navigate('/verify-email', {
-        state: { email: form.giu_email.trim(), devCode: data.verification_code },
+           navigate('/verify-email', {
+        state: {
+          email: form.giu_email.trim(),
+          devCode: data.verification_code,
+          message: data.message,
+        },
       });
     } catch (err) {
       if (!err.response) {

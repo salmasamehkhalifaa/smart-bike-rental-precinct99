@@ -1,4 +1,4 @@
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from '../context/useAuth.js';
 
 // LogoutButton: shown in the header while someone is logged in.
 function LogoutButton() {

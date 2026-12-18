@@ -14,12 +14,16 @@ function VerifyEmail() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // Message from the backend after registering (it says if the email could not be sent).
+  const deliveryMessage = location.state?.message || '';
+
   const [email, setEmail] = useState(location.state?.email || '');
   const [code, setCode] = useState('');
   const [devCode, setDevCode] = useState(location.state?.devCode || '');
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
   const [cooldown, setCooldown] = useState(0);
 
   // Count the resend button down, one second at a time.
@@ -61,14 +65,18 @@ function VerifyEmail() {
     }
   }
 
-  // handleResend: ask the backend for a new code, then wait 30 seconds.
+  // handleResend: ask the backend for a new code. The button stays disabled
+  // while the request is running and for 30 seconds afterwards.
   async function handleResend() {
+    if (resending) return;
     setError('');
     setInfo('');
     if (!email.trim()) {
       setError('Enter your email first.');
       return;
     }
+
+    setResending(true);
     try {
       const { data } = await api.post('/auth/resend-code', { email: email.trim() });
       setInfo(data.message);
@@ -76,13 +84,16 @@ function VerifyEmail() {
       setCooldown(RESEND_SECONDS);
     } catch (err) {
       setError(messageFrom(err));
+    } finally {
+      setResending(false);
     }
   }
 
   return (
     <div className="card auth-card">
       <h1>Verify your email</h1>
-      <p>We sent a 6-digit code to your GIU email. It expires in 10 minutes.</p>
+      <p>Enter the 6-digit code for your GIU email. Codes expire after 10 minutes.</p>
+      {deliveryMessage && <p className="auth-hint">{deliveryMessage}</p>}
       {devCode && (
         <p className="auth-hint">
           Dev mode: your code is <strong>{devCode}</strong>
@@ -109,8 +120,13 @@ function VerifyEmail() {
         <button className="btn-primary" type="submit" disabled={loading}>
           {loading ? 'Verifying...' : 'Verify'}
         </button>
-        <button className="btn-secondary" type="button" onClick={handleResend} disabled={cooldown > 0}>
-          {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
+        <button
+          className="btn-secondary"
+          type="button"
+          onClick={handleResend}
+          disabled={resending || cooldown > 0}
+        >
+          {resending ? 'Sending...' : cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
         </button>
       </form>
       <p className="auth-links">

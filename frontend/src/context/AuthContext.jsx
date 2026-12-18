@@ -1,10 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { jwtDecode } from 'jwt-decode';
 import api from '../api/client.js';
+import { AuthContext } from './useAuth.js';
 
-// Same key that Judy's api/client.js reads.
+// Same key that api/client.js reads.
 const TOKEN_KEY = 'token';
-const AuthContext = createContext(null);
 
 // readUser: decode the stored token and return { id, role, exp },
 // or null if there is no token, it is broken, or it has expired.
@@ -54,8 +54,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }
