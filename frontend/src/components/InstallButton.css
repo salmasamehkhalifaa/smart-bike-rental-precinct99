@@ -1,0 +1,19 @@
+.install-button {
+  flex: 1;
+  min-height: 2.75rem;
+  margin: 0 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #B8812A;
+  border-radius: 0.5rem;
+  background: #B8812A;
+  color: #F7F5F0;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.install-button:focus-visible {
+  outline: 3px solid #B8812A;
+  outline-offset: 3px;
+}
