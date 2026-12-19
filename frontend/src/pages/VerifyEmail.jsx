@@ -91,6 +91,7 @@ function VerifyEmail() {
 
   return (
     <div className="card auth-card">
+      <div className="auth-logo" aria-hidden="true">SB</div>
       <h1>Verify your email</h1>
       <p>Enter the 6-digit code for your GIU email. Codes expire after 10 minutes.</p>
       {deliveryMessage && <p className="auth-hint">{deliveryMessage}</p>}

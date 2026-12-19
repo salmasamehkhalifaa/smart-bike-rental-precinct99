@@ -54,6 +54,7 @@ function Login() {
 
   return (
     <div className="card auth-card">
+      <div className="auth-logo" aria-hidden="true">SB</div>
       <h1>Sign in</h1>
       {notice && <p className="auth-success">{notice}</p>}
       <form className="auth-form" onSubmit={handleSubmit}>
