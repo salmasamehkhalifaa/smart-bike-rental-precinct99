@@ -1,9 +1,9 @@
-.rider-page { max-width: 1000px; margin: 0 auto; padding: 12px 0 24px; color: var(--ink, #111); }
-.rider-page h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; margin: 5px 0; }
+.rider-page { max-width: 1000px; margin: 0 auto; padding: 12px 0 24px; color: var(--ink); }
+.rider-page h1 { margin: 5px 0; }
 .rider-page h2 { font-size: 1.2rem; margin: 0; }
-.rider-eyebrow { color: var(--gold, #B8812A); font-weight: 700; font-size: .75rem; letter-spacing: .14em; margin: 0; }
+.rider-eyebrow { color: var(--gold); font-weight: 700; font-size: .75rem; letter-spacing: .14em; margin: 0; }
 .rider-muted { color: #565656; margin: 8px 0 20px; }
-.rider-card { background: var(--white, #fff); border: 1px solid var(--border, #ddd); border-radius: 14px; padding: 22px; }
+.rider-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
 .rider-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .rider-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 0; }
 .rider-details dt, .rider-page .metric span { color: #565656; font-size: .85rem; }
@@ -11,18 +11,18 @@
 .rider-section { margin: 24px 0 16px; }
 .rider-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .rider-page .metric { display: flex; flex-direction: column; gap: 10px; }
-.rider-page .metric strong { color: #166534; font-size: 1.5rem; }
-.rider-button { border: 1px solid var(--border, #ddd); border-radius: 8px; background: white; color: #166534; padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; }
-.rider-button.primary { background: #166534; color: white; border-color: #166534; }
+.rider-page .metric strong { color: var(--ink); font-size: 1.5rem; }
+.rider-button { border: 1px solid var(--border); border-radius: 8px; background: var(--white); color: var(--red); padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+.rider-button.primary { background: var(--red); color: var(--white); border-color: var(--red); }
 .rider-button:disabled { opacity: .55; cursor: default; }
 .rider-form { display: grid; gap: 14px; margin-top: 20px; max-width: 520px; }
 .rider-form label { display: grid; gap: 5px; font-weight: 600; }
 .rider-actions { display: flex; gap: 8px; margin-top: 12px; }
-.rider-link { display: inline-block; margin-top: 20px; color: #166534; font-weight: 700; }
-.rider-notice, .rider-success { padding: 12px; border-radius: 8px; background: #fff1df; color: #713e13; }
-.rider-success { background: #e0f3e5; color: #166534; }
+.rider-link { display: inline-block; margin-top: 20px; color: var(--red); font-weight: 700; }
+.rider-notice, .rider-success { padding: 12px; border-radius: 8px; background: var(--white); border-left: 4px solid var(--red); }
+.rider-success { border-left-color: var(--gold); margin-bottom: 14px; }
 .rider-rides { display: grid; gap: 14px; }
-.rider-badge { font-size: .8rem; border-radius: 20px; background: #e5f2e8; color: #166534; padding: 5px 10px; }
+.rider-badge { font-size: .8rem; border-radius: 20px; background: var(--surface); padding: 5px 10px; text-transform: capitalize; }
 @media (max-width: 700px) {
   .rider-card { padding: 16px; }
   .rider-metrics, .rider-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }

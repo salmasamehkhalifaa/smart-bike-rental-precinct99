@@ -11,7 +11,7 @@ export function useResource(load) {
       error => {
         if (active) setResult({
           load, revision, data: null,
-          error: error?.response?.data?.message || error?.message || 'Unable to load data.',
+          error: error?.response?.data?.error || error?.message || 'Unable to load data.',
         });
       },
     );

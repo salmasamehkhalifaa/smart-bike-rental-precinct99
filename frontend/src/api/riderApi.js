@@ -1,5 +1,7 @@
 import client from './client';
 
+export const PAGE_SIZE = 50;
+
 export const riderApi = {
   async getProfile() {
     const [profile, stats] = await Promise.all([
@@ -18,16 +20,21 @@ export const riderApi = {
       },
     };
   },
-  async updateProfile({ name, phone }) {
-    return client.patch('/users/me', { full_name: name, phone_number: phone });
+  // Send only the fields that changed, so an unchanged phone is not validated again.
+  async updateProfile(changes) {
+    return client.patch('/users/me', changes);
   },
   async getHistory(offset = 0) {
-    const { data } = await client.get('/rentals/history', { params: { limit: 50, offset } });
-    return data.rentals.map(ride => ({
+    const { data } = await client.get('/rentals/history', {
+      // One extra ride tells us whether there is another page.
+      params: { limit: PAGE_SIZE + 1, offset },
+    });
+    const rides = data.rentals.slice(0, PAGE_SIZE).map(ride => ({
       id: ride.rental_id, date: ride.start_time, endDate: ride.end_time,
       durationMinutes: ride.duration_minutes, distanceKm: ride.distance_km,
       endStation: ride.end_station_name, bike: ride.bike_id,
       cost: ride.total_cost, status: ride.status,
     }));
+    return { rides, hasMore: data.rentals.length > PAGE_SIZE };
   },
 };

@@ -1,11 +1,15 @@
 import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { riderApi } from '../api/riderApi';
+import { PAGE_SIZE, riderApi } from '../api/riderApi';
 import { useResource } from '../hooks/useResource';
 import '../styles/rider.css';
 
 const number = (value, digits = 0) => value != null && Number.isFinite(Number(value))
   ? Number(value).toLocaleString(undefined, { maximumFractionDigits: digits }) : '—';
+const withUnit = (value, unit, digits = 0) => {
+  const text = number(value, digits);
+  return text === '—' ? text : `${text} ${unit}`;
+};
 const date = value => {
   const d = new Date(value);
   return value && !Number.isNaN(d.getTime()) ? d.toLocaleString() : '—';
@@ -14,7 +18,7 @@ function Notice({ children, retry }) {
   return <div className="rider-notice" role="alert">{children} {retry && <button className="rider-button" onClick={retry}>Try again</button>}</div>;
 }
 function errorMessage(error) {
-  return error?.response?.data?.message || error?.message || 'Something went wrong.';
+  return error?.response?.data?.error || error?.message || 'Something went wrong.';
 }
 export function ProfilePage() {
   const load = useCallback(() => riderApi.getProfile(), []);
@@ -30,9 +34,13 @@ export function ProfilePage() {
   }
   async function save(event) {
     event.preventDefault();
+    const changes = {};
+    if (form.name.trim() !== data.name) changes.full_name = form.name.trim();
+    if (form.phone.trim() !== data.phone) changes.phone_number = form.phone.trim();
+    if (Object.keys(changes).length === 0) { setEditing(false); return; }
     setSaving(true); setSaveError('');
     try {
-      await riderApi.updateProfile({ name: form.name.trim(), phone: form.phone.trim() });
+      await riderApi.updateProfile(changes);
       setEditing(false); setMessage('Profile updated.'); reload();
     } catch (e) { setSaveError(errorMessage(e)); }
     finally { setSaving(false); }
@@ -78,22 +86,22 @@ export function HistoryPage() {
     <p className="rider-eyebrow">RIDER ACCOUNT</p><h1>Ride history</h1>
     <p className="rider-muted">Review your previous trips.</p>
     {loading ? <p role="status">Loading rides…</p> : error ? <Notice retry={reload}>{error}</Notice> :
-      !data?.length ? <section className="rider-card"><h2>No rides yet</h2><p className="rider-muted">Your rides will appear here.</p></section> :
-      <div className="rider-rides">{data.map(ride => <article className="rider-card" key={ride.id}>
+      !data?.rides.length ? <section className="rider-card"><h2>No rides yet</h2><p className="rider-muted">Your rides will appear here.</p></section> :
+      <div className="rider-rides">{data.rides.map(ride => <article className="rider-card" key={ride.id}>
         <div className="rider-card-head"><h2>Ride #{ride.id}</h2><span className="rider-badge">{ride.status}</span></div>
         <dl className="rider-details">
           <div><dt>Started</dt><dd>{date(ride.date)}</dd></div>
-          <div><dt>Ended</dt><dd>{date(ride.endDate)}</dd></div>
+          <div><dt>Ended</dt><dd>{ride.status === 'active' ? 'In progress' : date(ride.endDate)}</dd></div>
           <div><dt>Bike</dt><dd>{ride.bike ?? '—'}</dd></div>
           <div><dt>Return station</dt><dd>{ride.endStation || '—'}</dd></div>
-          <div><dt>Duration</dt><dd>{number(ride.durationMinutes)} min</dd></div>
-          <div><dt>Distance</dt><dd>{number(ride.distanceKm, 2)} km</dd></div>
-          <div><dt>Cost</dt><dd>{number(ride.cost, 2)}</dd></div>
+          <div><dt>Duration</dt><dd>{withUnit(ride.durationMinutes, 'min')}</dd></div>
+          <div><dt>Distance</dt><dd>{withUnit(ride.distanceKm, 'km', 2)}</dd></div>
+          <div><dt>Cost</dt><dd>{withUnit(ride.cost, 'EGP', 2)}</dd></div>
         </dl>
       </article>)}</div>}
-    {!loading && !error && (offset > 0 || data?.length === 50) && <div className="rider-actions">
-      <button className="rider-button" disabled={offset === 0} onClick={() => setOffset(n => Math.max(0, n - 50))}>Previous</button>
-      <button className="rider-button" disabled={data?.length < 50} onClick={() => setOffset(n => n + 50)}>Next</button>
+    {!loading && !error && (offset > 0 || data?.hasMore) && <div className="rider-actions">
+      <button className="rider-button" disabled={offset === 0} onClick={() => setOffset(n => Math.max(0, n - PAGE_SIZE))}>Previous</button>
+      <button className="rider-button" disabled={!data?.hasMore} onClick={() => setOffset(n => n + PAGE_SIZE)}>Next</button>
     </div>}
     <Link className="rider-link" to="/profile">← Back to profile</Link>
   </section>;
