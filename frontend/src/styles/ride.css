@@ -1,0 +1,108 @@
+/* Unlock, active ride and ride summary. Colours come from tokens.css. */
+.ride-page {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.ride-page h1 {
+  margin: 0 0 8px;
+}
+
+.ride-eyebrow {
+  margin: 8px 0 4px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.ride-intro {
+  margin: 0 0 20px;
+}
+
+.ride-wide {
+  width: 100%;
+}
+
+.ride-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.ride-form button {
+  margin-top: 14px;
+}
+
+.ride-or {
+  margin: 14px 0;
+  text-align: center;
+}
+
+.ride-error {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.ride-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.qr-reader {
+  min-height: 240px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--ink);
+}
+
+.ride-timer {
+  margin: 4px 0 16px;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* isolation keeps the map controls below the bottom menu */
+.ride-map {
+  height: 300px;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.ride-map .leaflet-container {
+  height: 100%;
+}
+
+.ride-gps {
+  margin: 8px 0 16px;
+  font-size: 14px;
+}
+
+.ride-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.ride-summary .card {
+  margin: 0;
+}
+
+.ride-summary .card:first-child {
+  grid-column: 1 / -1;
+}
+
+.ride-summary dt {
+  font-size: 14px;
+}
+
+.ride-summary dd {
+  margin: 4px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+}
