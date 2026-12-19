@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/client';
@@ -111,39 +110,6 @@ export default function Bikes() {
         <option value="maintenance">Maintenance</option>
       </select>
 
-      {loading && <p>Loading bikes...</p>}
-      {error && <p>{error}</p>}
-
-      {!loading && !error && filteredBikes.length === 0 && (
-        <p>No bikes found.</p>
-      )}
-
-      {filteredBikes.map((bike) => (
-        <article key={bike.bike_id}>
-          <h2>Bike #{bike.bike_id}</h2>
-
-          <p>Status: {bike.bike_status}</p>
-          <p>Battery: {bike.battery_level}%</p>
-
-          <progress
-            aria-label="Battery level"
-            value={bike.battery_level}
-            max={100}
-          />
-
-          <div>
-            <button
-              type="button"
-              onClick={() => setSelectedBike(bike)}
-            >
-              Select Bike
-            </button>
-          </div>
-
-          <hr />
-        </article>
-      ))}
-
       {selectedBike && (
         <section>
           <h2>Selected Bike #{selectedBike.bike_id}</h2>
@@ -178,6 +144,42 @@ export default function Bikes() {
           </div>
         </section>
       )}
+
+      {loading && <p>Loading bikes...</p>}
+      {error && <p>{error}</p>}
+
+      {!loading && !error && filteredBikes.length === 0 && (
+        <p>No bikes found.</p>
+      )}
+
+      {filteredBikes.map((bike) => (
+        <article key={bike.bike_id}>
+          <h2>Bike #{bike.bike_id}</h2>
+
+          <p>Status: {bike.bike_status}</p>
+          <p>Battery: {bike.battery_level}%</p>
+
+          <progress
+            aria-label="Battery level"
+            value={bike.battery_level}
+            max={100}
+          />
+
+          <div>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedBike(bike);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
+              Select Bike
+            </button>
+          </div>
+
+          <hr />
+        </article>
+      ))}
     </section>
   );
 }
