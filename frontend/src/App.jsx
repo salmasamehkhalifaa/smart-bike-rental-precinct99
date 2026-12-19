@@ -20,6 +20,8 @@ import Stations from './pages/Stations.jsx';
 import AdminStations from './pages/AdminStations.jsx';
 import Bikes from './pages/Bikes.jsx';
 import AdminBikes from './pages/admin/AdminBikes.jsx';
+import Unlock from './pages/Unlock.jsx';
+import Ride from './pages/Ride.jsx';
 import './App.css';
 
 function Placeholder({ title }) {
@@ -61,8 +63,8 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/stations" element={<Stations />} />
             <Route path="/bikes" element={<Bikes />} />
-            <Route path="/unlock/:bikeId" element={<Placeholder title="Unlock Bike" />} />
-            <Route path="/ride" element={<Placeholder title="Active Ride" />} />
+            <Route path="/unlock/:bikeId" element={<Unlock />} />
+            <Route path="/ride" element={<Ride />} />
             <Route path="/history" element={<Placeholder title="History" />} />
             <Route path="/profile" element={<Placeholder title="Profile" />} />
             <Route path="/report" element={<Report />} />
