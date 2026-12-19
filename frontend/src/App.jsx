@@ -1,3 +1,4 @@
+import { HistoryPage, ProfilePage } from './pages/RiderPages.jsx';
 import Report from './pages/Report.jsx'
 import AdminReports from './pages/admin/AdminReports.jsx'
 import AdminStats from './pages/admin/AdminStats.jsx'
@@ -63,8 +64,8 @@ function App() {
             <Route path="/bikes" element={<Bikes />} />
             <Route path="/unlock/:bikeId" element={<Placeholder title="Unlock Bike" />} />
             <Route path="/ride" element={<Placeholder title="Active Ride" />} />
-            <Route path="/history" element={<Placeholder title="History" />} />
-            <Route path="/profile" element={<Placeholder title="Profile" />} />
+            <Route path="/history" element={<HistoryPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="/report" element={<Report />} />
           </Route>
 
