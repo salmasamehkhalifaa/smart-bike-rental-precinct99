@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { jwtDecode } from 'jwt-decode';
 import api from '../api/client.js';
+import { clearPrivateCache } from '../api/privateCache.js';
 import { AuthContext } from './useAuth.js';
 
 // Same key that api/client.js reads.
@@ -27,15 +28,17 @@ function readUser() {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(readUser);
 
-  // logout: forget the token and the user.
+  // logout: forget the token, the user and the data saved for offline use.
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
+    clearPrivateCache();
     setUser(null);
   }, []);
 
   // login: call the API, store the token, update the user.
   const login = useCallback(async (identifier, password) => {
     const { data } = await api.post('/auth/login', { identifier, password });
+    await clearPrivateCache();
     localStorage.setItem(TOKEN_KEY, data.token);
     setUser(readUser());
     return data.user;

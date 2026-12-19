@@ -13,6 +13,8 @@ import Navbar from './components/Navbar.jsx';
 import AdminNavbar from './components/AdminNavbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import LogoutButton from './components/LogoutButton.jsx';
+import OfflineBanner from './components/OfflineBanner.jsx';
+import InstallButton from './components/InstallButton.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import VerifyEmail from './pages/VerifyEmail.jsx';
@@ -46,6 +48,9 @@ function App() {
         Smart Bike Rental
         {user && <LogoutButton />}
       </header>
+
+      <OfflineBanner />
+      <InstallButton />
 
       {isAdminPage && <AdminNavbar />}
 
