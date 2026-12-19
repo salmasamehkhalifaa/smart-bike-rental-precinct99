@@ -8,7 +8,8 @@ import {
 import Navbar from './components/Navbar.jsx';
 import AdminNavbar from './components/AdminNavbar.jsx';
 import './App.css';
-
+import Bikes from './pages/Bikes.jsx';
+import AdminBikes from './pages/admin/AdminBikes.jsx';
 function Placeholder({ title }) {
   return <h1>{title}</h1>;
 }
@@ -40,7 +41,7 @@ function App() {
           <Route path="/login" element={<Placeholder title="Login" />} />
           <Route path="/register" element={<Placeholder title="Register" />} />
           <Route path="/stations" element={<Placeholder title="Stations" />} />
-          <Route path="/bikes" element={<Placeholder title="Bikes" />} />
+         <Route path="/bikes" element={<Bikes />} />
           <Route path="/unlock/:bikeId" element={<Placeholder title="Unlock Bike" />} />
           <Route path="/ride" element={<Placeholder title="Active Ride" />} />
           <Route path="/history" element={<Placeholder title="History" />} />
@@ -49,7 +50,7 @@ function App() {
           <Route path="/admin" element={<Navigate to="/admin/stations" replace />} />
 
           <Route path="/admin/stations" element={<Placeholder title="Admin Stations" />} />
-          <Route path="/admin/bikes" element={<Placeholder title="Admin Bikes" />} />
+          <Route path="/admin/bikes" element={<AdminBikes />} />
           <Route path="/admin/reports" element={<Placeholder title="Admin Reports" />} />
           <Route path="/admin/stats" element={<Placeholder title="Admin Statistics" />} />
 
