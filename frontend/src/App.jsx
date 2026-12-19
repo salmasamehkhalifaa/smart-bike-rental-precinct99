@@ -1,3 +1,6 @@
+import Report from './pages/Report.jsx'
+import AdminReports from './pages/admin/AdminReports.jsx'
+import AdminStats from './pages/admin/AdminStats.jsx'
 import {
   Routes,
   Route,
@@ -58,7 +61,7 @@ function App() {
             <Route path="/ride" element={<Placeholder title="Active Ride" />} />
             <Route path="/history" element={<Placeholder title="History" />} />
             <Route path="/profile" element={<Placeholder title="Profile" />} />
-            <Route path="/report" element={<Placeholder title="Report Damage" />} />
+            <Route path="/report" element={<Report />} />
           </Route>
 
           {/* Admin pages: the token role must be admin. */}
@@ -66,8 +69,8 @@ function App() {
             <Route path="/admin" element={<Navigate to="/admin/stations" replace />} />
             <Route path="/admin/stations" element={<Placeholder title="Admin Stations" />} />
             <Route path="/admin/bikes" element={<Placeholder title="Admin Bikes" />} />
-            <Route path="/admin/reports" element={<Placeholder title="Admin Reports" />} />
-            <Route path="/admin/stats" element={<Placeholder title="Admin Statistics" />} />
+            <Route path="/admin/reports" element={<AdminReports />} />
+            <Route path="/admin/stats" element={<AdminStats />} />
           </Route>
 
           <Route path="*" element={<Placeholder title="Page Not Found" />} />
