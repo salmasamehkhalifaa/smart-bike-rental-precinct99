@@ -1,0 +1,106 @@
+/* Login, Register and Verify email pages (reuse .card and .btn-primary from tokens.css) */
+.auth-card {
+  max-width: 420px;
+  margin: clamp(8px, 6vh, 64px) auto 0;
+  padding: 32px 28px;
+}
+
+/* SB logo from the login wireframe */
+.auth-logo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background-color: var(--ink);
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.auth-card h1 {
+  margin: 0 0 20px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--red);
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  padding: 13px 20px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  margin: 0;
+  color: var(--red);
+  font-size: 14px;
+}
+
+.auth-success {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.auth-hint {
+  margin: 0 0 12px;
+  padding: 8px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background-color: #fff7e6;
+  font-size: 14px;
+}
+
+.auth-links {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Logout button inside the header */
+.app-header {
+  position: relative;
+}
+
+.logout-btn {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--white) 45%, transparent);
+  border-radius: 10px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}

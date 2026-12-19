@@ -1,0 +1,96 @@
+/* Rider and admin bike pages. Colours come from styles/tokens.css. */
+.bikes-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.bikes-page h2,
+.bikes-page h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.bikes-page > h2 {
+  margin-top: 28px;
+}
+
+.bikes-page article,
+.bikes-page form,
+.bikes-page > section {
+  margin: 16px 0;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.bikes-page > section {
+  border: 2px solid var(--gold);
+}
+
+.bikes-page article p,
+.bikes-page > section p {
+  margin: 4px 0;
+}
+
+.bikes-page label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.bikes-page form > div {
+  margin-bottom: 16px;
+}
+
+.bikes-page article select {
+  margin-top: 10px;
+}
+
+.bikes-page progress {
+  width: 100%;
+  height: 12px;
+  margin: 8px 0 4px;
+  accent-color: var(--gold);
+}
+
+.bikes-page img {
+  display: block;
+  margin: 12px 0;
+}
+
+.bikes-page hr {
+  display: none;
+}
+
+.bikes-page button {
+  margin: 12px 8px 0 0;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--red);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bikes-page > section button + button {
+  background: transparent;
+  color: var(--red);
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.bikes-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bikes-page [role='alert'] {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.bikes-page [role='status'] {
+  font-weight: 600;
+}
