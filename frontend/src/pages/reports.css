@@ -1,0 +1,16 @@
+.bikeReports { --br:var(--red); max-width:960px; margin: auto; padding:clamp(12px,3vw,34px); text-align:left; overflow-wrap:anywhere }
+.bikeReports small { font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--br) }
+.bikeReports h1 { font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.15; margin:.4em 0 }
+.bikeReports h2 { font-size:1.25rem; margin:.6em 0 }
+.bikeReports :is(article,form) { background:var(--white); color:var(--ink); border:1px solid var(--border); border-radius:18px; padding:clamp(16px,3vw,26px); margin-top:18px }
+.bikeReports form { max-width:580px }
+.bikeReports label { display:block; font-weight:600; margin-bottom:18px }
+.bikeReports :is(select,textarea,button) { font:inherit; padding:12px; border-radius:10px; border:1px solid var(--border); background:var(--white); color:var(--ink); box-sizing:border-box; max-width:100% }
+.bikeReports label :is(select,textarea) { display:block; width:100%; margin-top:8px; font-weight:400 }
+.bikeReports button { background:var(--br); color:var(--white); border:0; cursor:pointer; font-weight:600; padding-inline:20px }
+.bikeReports button:disabled { opacity:.55; cursor:default }
+.bikeReports [role=alert] { color:var(--red) }
+.bikeReports strong { background:var(--surface); border-radius:8px; padding:4px 8px; text-transform:capitalize }
+.bikeReports .brTools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px }
+.bikeReports .brGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:16px }
+.bikeReports progress { width:100%; height:14px; accent-color:var(--gold); margin:6px 0 16px }
