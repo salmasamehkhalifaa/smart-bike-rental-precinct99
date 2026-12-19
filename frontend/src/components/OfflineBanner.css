@@ -2,9 +2,9 @@
   width: 100%;
   box-sizing: border-box;
   padding: 0.75rem 1rem;
-  border-bottom: 2px solid #B8812A;
-  background: #F7F5F0;
-  color: #704b16;
+  border-bottom: 2px solid var(--gold);
+  background: var(--white);
+  color: var(--ink);
   font-size: 0.95rem;
   line-height: 1.4;
   text-align: center;

@@ -1,19 +1,33 @@
-.install-button {
-  flex: 1;
-  min-height: 2.75rem;
-  margin: 0 0.5rem;
-  padding: 0.5rem;
-  border: 1px solid #B8812A;
-  border-radius: 0.5rem;
-  background: #B8812A;
-  color: #F7F5F0;
+.install-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 20px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.install-button,
+.install-close {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: var(--radius);
   font: inherit;
-  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.install-button:focus-visible {
-  outline: 3px solid #B8812A;
-  outline-offset: 3px;
+.install-button {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.install-close {
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
 }

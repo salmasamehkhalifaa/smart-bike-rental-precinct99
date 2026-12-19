@@ -1,5 +1,4 @@
 import { NavLink } from 'react-router-dom';
-import InstallButton from './InstallButton.jsx';
 
 function Navbar() {
   return (
@@ -9,7 +8,6 @@ function Navbar() {
       <NavLink to="/history">History</NavLink>
       <NavLink to="/profile">Profile</NavLink>
       <NavLink to="/report">Report</NavLink>
-      <InstallButton />
     </nav>
   );
 }
