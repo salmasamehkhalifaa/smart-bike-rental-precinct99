@@ -1,3 +1,4 @@
+import { HistoryPage, ProfilePage } from './pages/RiderPages.jsx';
 import Report from './pages/Report.jsx'
 import AdminReports from './pages/admin/AdminReports.jsx'
 import AdminStats from './pages/admin/AdminStats.jsx'
@@ -12,6 +13,8 @@ import Navbar from './components/Navbar.jsx';
 import AdminNavbar from './components/AdminNavbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import LogoutButton from './components/LogoutButton.jsx';
+import OfflineBanner from './components/OfflineBanner.jsx';
+import InstallButton from './components/InstallButton.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import VerifyEmail from './pages/VerifyEmail.jsx';
@@ -48,6 +51,9 @@ function App() {
         {user && <LogoutButton />}
       </header>
 
+      <OfflineBanner />
+      <InstallButton />
+
       {isAdminPage && <AdminNavbar />}
 
       <main className="app-content">
@@ -65,8 +71,8 @@ function App() {
             <Route path="/bikes" element={<Bikes />} />
             <Route path="/unlock/:bikeId" element={<Unlock />} />
             <Route path="/ride" element={<Ride />} />
-            <Route path="/history" element={<Placeholder title="History" />} />
-            <Route path="/profile" element={<Placeholder title="Profile" />} />
+            <Route path="/history" element={<HistoryPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="/report" element={<Report />} />
           </Route>
 
