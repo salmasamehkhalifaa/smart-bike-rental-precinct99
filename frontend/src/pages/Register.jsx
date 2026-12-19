@@ -84,6 +84,7 @@ function Register() {
 
   return (
     <div className="card auth-card">
+      <div className="auth-logo" aria-hidden="true">SB</div>
       <h1>Create account</h1>
       <form className="auth-form" onSubmit={handleSubmit}>
         <label>
