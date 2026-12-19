@@ -16,6 +16,8 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import VerifyEmail from './pages/VerifyEmail.jsx';
 import { useAuth } from './context/useAuth.js';
+import Stations from './pages/Stations.jsx';
+import AdminStations from './pages/AdminStations.jsx';
 import './App.css';
 
 function Placeholder({ title }) {
@@ -55,7 +57,7 @@ function App() {
 
           {/* Rider pages: any logged-in user. Teammates replace the Placeholder here. */}
           <Route element={<ProtectedRoute />}>
-            <Route path="/stations" element={<Placeholder title="Stations" />} />
+            <Route path="/stations" element={<Stations />} />
             <Route path="/bikes" element={<Placeholder title="Bikes" />} />
             <Route path="/unlock/:bikeId" element={<Placeholder title="Unlock Bike" />} />
             <Route path="/ride" element={<Placeholder title="Active Ride" />} />
@@ -67,7 +69,7 @@ function App() {
           {/* Admin pages: the token role must be admin. */}
           <Route element={<ProtectedRoute role="admin" />}>
             <Route path="/admin" element={<Navigate to="/admin/stations" replace />} />
-            <Route path="/admin/stations" element={<Placeholder title="Admin Stations" />} />
+            <Route path="/admin/stations" element={<AdminStations />} />
             <Route path="/admin/bikes" element={<Placeholder title="Admin Bikes" />} />
             <Route path="/admin/reports" element={<AdminReports />} />
             <Route path="/admin/stats" element={<AdminStats />} />

@@ -1,0 +1,410 @@
+.stations-page {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.stations-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.stations-eyebrow {
+  margin: 0 0 7px;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stations-heading h1,
+.station-details-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.stations-intro {
+  margin-top: 9px;
+  color: #5e5a53;
+  font-size: 0.98rem;
+}
+
+.stations-summary {
+  display: flex;
+  gap: 12px;
+}
+
+.stations-summary-card {
+  display: grid;
+  min-width: 116px;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.stations-summary-value {
+  color: var(--gold);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.stations-summary-label {
+  color: #5e5a53;
+  font-size: 0.78rem;
+}
+
+.stations-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.station-search {
+  display: grid;
+  flex: 1;
+  max-width: 440px;
+  gap: 7px;
+  color: #4c4943;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.station-search input {
+  min-height: 44px;
+  border-color: #d7d2c8;
+  background: var(--surface);
+}
+
+.station-search input:focus-visible,
+.station-filters button:focus-visible,
+.station-card:focus-visible {
+  outline: 3px solid rgb(184 129 42 / 35%);
+  outline-offset: 2px;
+}
+
+.station-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.station-filters button {
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid #ded9cf;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.station-filters button.is-active {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #fff;
+}
+
+.stations-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.88fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.station-list,
+.station-details {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.station-list {
+  padding: 18px;
+}
+
+.station-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.station-list-heading h2,
+.available-bikes-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.station-list-heading > span {
+  color: #777168;
+  font-size: 0.78rem;
+}
+
+.station-cards {
+  display: grid;
+  gap: 10px;
+}
+
+.station-card {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #e3dfd7;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    transform 120ms ease;
+}
+
+.station-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.station-card.is-selected {
+  border-color: var(--gold);
+  background: #fbf5eb;
+  box-shadow: inset 3px 0 var(--gold);
+}
+
+.station-card-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.station-card-name {
+  font-weight: 700;
+}
+
+.station-availability {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #edf5e9;
+  color: #315b2d;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.station-availability.is-empty {
+  background: #f5eeee;
+  color: #8d3935;
+}
+
+.station-card-meta,
+.station-card-capacity {
+  color: #69645b;
+  font-size: 0.8rem;
+}
+
+.station-details {
+  min-height: 300px;
+  padding: 22px;
+}
+
+.station-details-empty {
+  display: grid;
+  min-height: 250px;
+  align-content: center;
+  justify-items: center;
+  color: #6b665e;
+  text-align: center;
+}
+
+.station-details-empty h2 {
+  margin: 14px 0 5px;
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+.station-details-empty p {
+  font-size: 0.9rem;
+}
+
+.station-details-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f7f0e5;
+  color: var(--gold);
+  font-size: 1.8rem;
+}
+
+.station-details-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eeeae2;
+}
+
+.station-details-heading h2 {
+  font-size: 1.35rem;
+}
+
+.station-details-count {
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.station-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 22px;
+}
+
+.station-facts > div {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.station-facts span,
+.bike-battery span {
+  color: #6b665e;
+  font-size: 0.75rem;
+}
+
+.station-facts strong {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.available-bikes-title {
+  margin-bottom: 12px;
+}
+
+.available-bike-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.available-bike-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid #e8e4dc;
+  border-radius: 11px;
+}
+
+.bike-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 10px;
+  background: #f7f0e5;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.bike-info,
+.bike-battery {
+  display: grid;
+  gap: 3px;
+}
+
+.bike-info strong,
+.bike-battery strong {
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.bike-info span {
+  color: #6b665e;
+  font-size: 0.75rem;
+}
+
+.bike-battery {
+  margin-left: auto;
+  text-align: right;
+}
+
+.stations-message {
+  margin: 12px 0;
+  color: #6b665e;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.stations-message-error {
+  color: #a3292c;
+}
+
+@media (max-width: 760px) {
+  .stations-heading,
+  .stations-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .stations-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .station-search {
+    max-width: none;
+  }
+
+  .stations-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .station-filters {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .station-filters button {
+    width: 100%;
+  }
+
+  .station-list,
+  .station-details {
+    padding: 15px;
+  }
+}
