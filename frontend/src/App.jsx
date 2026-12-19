@@ -1,3 +1,7 @@
+import { HistoryPage, ProfilePage } from './pages/RiderPages.jsx';
+import Report from './pages/Report.jsx'
+import AdminReports from './pages/admin/AdminReports.jsx'
+import AdminStats from './pages/admin/AdminStats.jsx'
 import {
   Routes,
   Route,
@@ -7,7 +11,16 @@ import {
 
 import Navbar from './components/Navbar.jsx';
 import AdminNavbar from './components/AdminNavbar.jsx';
-import { ProfilePage, HistoryPage } from './pages/RiderPages.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import LogoutButton from './components/LogoutButton.jsx';
+import Login from './pages/Login.jsx';
+import Register from './pages/Register.jsx';
+import VerifyEmail from './pages/VerifyEmail.jsx';
+import { useAuth } from './context/useAuth.js';
+import Stations from './pages/Stations.jsx';
+import AdminStations from './pages/AdminStations.jsx';
+import Bikes from './pages/Bikes.jsx';
+import AdminBikes from './pages/admin/AdminBikes.jsx';
 import './App.css';
 
 function Placeholder({ title }) {
@@ -16,13 +29,14 @@ function Placeholder({ title }) {
 
 function App() {
   const location = useLocation();
+  const { user } = useAuth();
 
   const isAdminPage =
     location.pathname === '/admin' ||
     location.pathname.startsWith('/admin/');
 
   const hideNavbar =
-    ['/', '/login', '/register'].includes(location.pathname) ||
+    ['/', '/login', '/register', '/verify-email'].includes(location.pathname) ||
     isAdminPage;
 
   return (
@@ -30,6 +44,7 @@ function App() {
 
       <header className="app-header">
         Smart Bike Rental
+        {user && <LogoutButton />}
       </header>
 
       {isAdminPage && <AdminNavbar />}
@@ -38,21 +53,30 @@ function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
 
-          <Route path="/login" element={<Placeholder title="Login" />} />
-          <Route path="/register" element={<Placeholder title="Register" />} />
-          <Route path="/stations" element={<Placeholder title="Stations" />} />
-          <Route path="/bikes" element={<Placeholder title="Bikes" />} />
-          <Route path="/unlock/:bikeId" element={<Placeholder title="Unlock Bike" />} />
-          <Route path="/ride" element={<Placeholder title="Active Ride" />} />
-          <Route path="/history" element={<HistoryPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/report" element={<Placeholder title="Report Damage" />} />
-          <Route path="/admin" element={<Navigate to="/admin/stations" replace />} />
+          {/* Public pages */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/verify-email" element={<VerifyEmail />} />
 
-          <Route path="/admin/stations" element={<Placeholder title="Admin Stations" />} />
-          <Route path="/admin/bikes" element={<Placeholder title="Admin Bikes" />} />
-          <Route path="/admin/reports" element={<Placeholder title="Admin Reports" />} />
-          <Route path="/admin/stats" element={<Placeholder title="Admin Statistics" />} />
+          {/* Rider pages: any logged-in user. Teammates replace the Placeholder here. */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/stations" element={<Stations />} />
+            <Route path="/bikes" element={<Bikes />} />
+            <Route path="/unlock/:bikeId" element={<Placeholder title="Unlock Bike" />} />
+            <Route path="/ride" element={<Placeholder title="Active Ride" />} />
+            <Route path="/history" element={<HistoryPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/report" element={<Report />} />
+          </Route>
+
+          {/* Admin pages: the token role must be admin. */}
+          <Route element={<ProtectedRoute role="admin" />}>
+            <Route path="/admin" element={<Navigate to="/admin/stations" replace />} />
+            <Route path="/admin/stations" element={<AdminStations />} />
+            <Route path="/admin/bikes" element={<AdminBikes />} />
+            <Route path="/admin/reports" element={<AdminReports />} />
+            <Route path="/admin/stats" element={<AdminStats />} />
+          </Route>
 
           <Route path="*" element={<Placeholder title="Page Not Found" />} />
         </Routes>
