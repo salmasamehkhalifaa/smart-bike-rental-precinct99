@@ -1,5 +1,6 @@
 // Puts the backend API online on Vercel (free Hobby plan).
-// Run from the project root:  node deploy/deploy-api.js
+// First time:          node deploy/deploy-api.js
+// After code changes:  node deploy/deploy-api.js --update   (keeps the saved secrets)
 // Secrets go straight to Vercel. They are never printed or saved in the project.
 const crypto = require('node:crypto');
 const fs = require('node:fs');
@@ -12,6 +13,7 @@ const { vercel, signIn, saveSetting, deploy } = require('./vercel-cli');
 
 const ROOT = path.join(__dirname, '..');
 const PROJECT = 'smart-bike-rental-api';
+const WEBSITE = 'https://smart-bike-rental-blush.vercel.app'; // the only site allowed by CORS
 const DEVICE_KEY_FILE = path.join(os.homedir(), 'smart-bike-device-key.txt');
 
 // Ask without showing what is typed or pasted.
@@ -61,6 +63,16 @@ async function main() {
     console.log('1/4  Vercel account');
     signIn();
 
+    if (!process.argv.includes('--update')) await saveSecrets();
+    saveSetting(PROJECT, 'CORS_ORIGIN', WEBSITE, '--no-sensitive');
+
+    console.log('\n4/4  Deploying (1 to 3 minutes)');
+    const link = await deploy(PROJECT, ROOT, isOurApi);
+    console.log(`\nAPI READY  ${link}`);
+}
+
+// Asks for the database link, creates the keys and stores them on Vercel.
+async function saveSecrets() {
     console.log('\n2/4  Database');
     const databaseUrl = await askHidden('Paste the NEW Neon connection string (it stays hidden) and press Enter: ');
     await checkDatabase(databaseUrl);
@@ -76,10 +88,6 @@ async function main() {
     for (const [name, value] of Object.entries(settings)) {
         saveSetting(PROJECT, name, value, '--sensitive');
     }
-
-    console.log('\n4/4  Deploying (1 to 3 minutes)');
-    const link = await deploy(PROJECT, ROOT, isOurApi);
-    console.log(`\nAPI READY  ${link}`);
 }
 
 main().catch((error) => {

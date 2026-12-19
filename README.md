@@ -400,3 +400,83 @@ local `deviceKey` value to the server's `DEVICE_KEY`. The runner creates demo
 records and saves the tokens and IDs it needs for later requests.
 
 [View the Milestone 3 Postman documentation](https://documenter.getpostman.com/view/60704534/2sBYPxzWFT)
+
+## Frontend — Milestone 4
+
+A mobile-first React app that can be installed on a phone as a Progressive Web App (PWA).
+
+| | Link |
+| --- | --- |
+| Website | https://smart-bike-rental-blush.vercel.app |
+| API | https://smart-bike-rental-api-lime.vercel.app/api |
+
+The live database contains fictional demo data only.
+
+### Run it locally
+
+Start the backend first (see Backend Setup), then in a second terminal:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:5173. `VITE_API_URL` in `.env.local` is the address of the API.
+
+The service worker runs only in the production build. To test the PWA locally:
+
+```bash
+npm run build
+npm run preview
+```
+
+Open http://localhost:4173.
+
+### Pages and user stories
+
+| Page | Route | API calls | Access | User stories |
+| --- | --- | --- | --- | --- |
+| Register | `/register` | `POST /auth/register` | Public | US-001, US-002 |
+| Verify email | `/verify-email` | `POST /auth/verify-email`, `POST /auth/resend-code` | Public | US-001, US-002 |
+| Login | `/login` | `POST /auth/login` | Public | US-001, US-002 |
+| Stations | `/stations` | `GET /stations`, `GET /stations/:id/bikes` | Logged in | US-005, US-010, US-017 |
+| Bikes | `/bikes` | `GET /bikes`, `GET /bikes/:id/qr` | Logged in | US-003, US-005, US-006 |
+| Unlock (QR) | `/unlock/:bikeId` | `POST /bikes/:id/unlock` | Logged in | US-003 |
+| Active ride and summary | `/ride` | `GET /rentals/history`, `GET /bikes/:id/location`, `GET /stations`, `POST /rentals/:id/end` | Logged in | US-003, US-005, US-010 |
+| History | `/history` | `GET /rentals/history` | Logged in | US-003, US-008 |
+| Profile and stats | `/profile` | `GET /users/me`, `PATCH /users/me`, `GET /users/me/stats` | Logged in | US-001, US-003 |
+| Report damage | `/report` | `GET /bikes`, `POST /reports` | Logged in | US-011 |
+| Admin: stations | `/admin/stations` | `GET /stations`, `POST /stations` | Admin | US-005, US-010, US-017 |
+| Admin: bikes | `/admin/bikes` | `GET /bikes`, `POST /bikes`, `PATCH /bikes/:id/status` | Admin | US-003, US-006, US-015 |
+| Admin: reports | `/admin/reports` | `GET /reports` | Admin | US-011 |
+| Admin: statistics | `/admin/stats` | `GET /admin/stats` | Admin | US-011 |
+| Offline page | `/offline.html` | None | Public | US-021 |
+
+### What works offline
+
+| Feature | Online | Offline |
+| --- | --- | --- |
+| Open the app | Yes | Yes |
+| Stations, bikes, history, profile | Yes | Last saved copy |
+| Login, register, unlock, end ride, report, admin actions | Yes | No, the app shows a message |
+
+Only `GET` answers are saved. The saved profile and ride history are deleted on logout.
+
+### Deployment
+
+The website and the API are two Vercel projects, and the database is on Neon.
+
+| Command | Purpose |
+| --- | --- |
+| `node schema/load.js` | Create the tables and demo data in an empty online database |
+| `node deploy/deploy-api.js` | Save the secrets and deploy the API (`--update` keeps the saved secrets) |
+| `node deploy/deploy-web.js <api link>` | Deploy the website |
+| `node scripts/simulate-ride.js <api link> [bike ID] [station number]` | Send GPS positions during a demo ride |
+
+`frontend/vercel.json` sends every path to `index.html`, so a page can be opened or
+reloaded directly. `CORS_ORIGIN` limits browser access to the API to the website above.
+
+The live demo uses `EMAIL_MODE=dev`, which shows the verification code on the screen.
+A real launch must use `EMAIL_MODE=smtp`.
