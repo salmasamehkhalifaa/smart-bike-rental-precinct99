@@ -3,7 +3,7 @@
 .rider-page h2 { font-size: 1.2rem; margin: 0; }
 .rider-eyebrow { color: var(--gold); font-weight: 700; font-size: .75rem; letter-spacing: .14em; margin: 0; }
 .rider-muted { color: #565656; margin: 8px 0 20px; }
-.rider-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.rider-card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-card); padding: 22px; }
 .rider-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .rider-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 0; }
 .rider-details dt, .rider-page .metric span { color: #565656; font-size: .85rem; }

@@ -195,6 +195,9 @@
 }
 
 .admin-navbar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 14px 12px 11px;
   border-bottom: 3px solid transparent;
   color: var(--ink);
@@ -207,4 +210,19 @@
   color: var(--red);
   border-bottom-color: var(--red);
   font-weight: 700;
+}
+
+/* Phones: icon above the label, so all four links fit */
+@media (max-width: 560px) {
+  .admin-navbar {
+    padding: 0 4px;
+  }
+
+  .admin-navbar a {
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 2px 7px;
+    font-size: 12px;
+  }
 }

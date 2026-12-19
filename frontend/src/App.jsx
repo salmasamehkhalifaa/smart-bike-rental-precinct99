@@ -9,6 +9,7 @@ import {
   useLocation,
 } from 'react-router-dom';
 
+import Icon from './components/Icon.jsx';
 import Navbar from './components/Navbar.jsx';
 import AdminNavbar from './components/AdminNavbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -47,7 +48,10 @@ function App() {
     <div className="app-layout">
 
       <header className="app-header">
-        Smart Bike Rental
+        <span className="app-brand">
+          <Icon name="bike" size={28} />
+          Smart Bike Rental
+        </span>
         {user && <LogoutButton />}
       </header>
 

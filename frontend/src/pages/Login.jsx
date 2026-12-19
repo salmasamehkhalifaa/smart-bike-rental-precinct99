@@ -31,7 +31,11 @@ function Login() {
     try {
       const user = await login(identifier.trim(), password);
       const fallback = user.role === 'admin' ? '/admin/stats' : '/stations';
-      navigate(location.state?.from?.pathname || fallback, { replace: true });
+      // Go back to the wanted page only if it belongs to this role, because
+      // an admin can log in right after a rider has logged out.
+      const wanted = location.state?.from?.pathname;
+      const fitsRole = wanted?.startsWith('/admin') === (user.role === 'admin');
+      navigate(fitsRole ? wanted : fallback, { replace: true });
     } catch (err) {
       const status = err.response?.status;
       if (status === 403) {

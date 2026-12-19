@@ -32,6 +32,10 @@
   margin-top: 14px;
 }
 
+.ride-form > button:first-child {
+  margin-top: 0;
+}
+
 .ride-or {
   margin: 14px 0;
   text-align: center;
@@ -56,8 +60,13 @@
 }
 
 .ride-timer {
-  margin: 4px 0 16px;
-  font-size: 56px;
+  margin: 12px 0 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--white);
+  text-align: center;
+  font-size: 52px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -70,7 +79,8 @@
   isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
 }
 
 .ride-map .leaflet-container {
@@ -97,8 +107,16 @@
   grid-column: 1 / -1;
 }
 
+
 .ride-summary dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 14px;
+}
+
+.ride-summary dt .icon {
+  color: var(--gold);
 }
 
 .ride-summary dd {
